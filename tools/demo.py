@@ -16,9 +16,10 @@ import numpy as np
 from straighten.crop import straighten
 from straighten.onnx_model import Tilt
 
-# (file, tilt added in degrees)
-WORKS = [("house-a", 9.0), ("room-d", -7.0), ("grey-a", 13.0)]
-MISSES = [("plate-a", 6.0), ("room-c", -8.0)]
+# (file, tilt added in degrees). Chosen before the model was run on them; the pictures are sorted afterwards by how
+# far the model was off: within 2.5 degrees, or not.
+DEMOS = [("house-a", 9.0), ("room-d", -7.0), ("grey-a", 13.0), ("plate-a", 6.0), ("room-c", -8.0)]
+GOOD = 2.5
 HEIGHT = 440
 
 
@@ -51,17 +52,24 @@ def main() -> int:
     model = Tilt(args.model)
     out = Path(args.out)
     out.mkdir(parents=True, exist_ok=True)
-    for name, group in (("works", WORKS), ("misses", MISSES)):
-        rows = []
-        for file, added in group:
-            photo = cv2.imread(str(Path(args.photos) / f"{file}.jpg"))[:, :, ::-1].copy()
-            small = cv2.resize(photo, (1600, round(1600 * photo.shape[0] / photo.shape[1])), interpolation=cv2.INTER_AREA)
-            r, read = row(small, added, model)
-            print(f"{file}: added {added:+.1f}, read {read:+.2f}")
-            rows.append(r)
-        w = max(r.shape[1] for r in rows)
-        rows = [cv2.copyMakeBorder(r, 0, 0, 0, w - r.shape[1], cv2.BORDER_CONSTANT, value=(255, 255, 255)) for r in rows]
-        cv2.imwrite(str(out / f"{name}.jpg"), np.vstack(rows)[:, :, ::-1], [cv2.IMWRITE_JPEG_QUALITY, 82])
+    rows = {"works": [], "misses": []}
+    table = {}
+    others = {p.stem: Tilt(str(p)) for p in sorted(Path(args.model).parent.glob("*.onnx"))}
+    for file, added in DEMOS:
+        photo = cv2.imread(str(Path(args.photos) / f"{file}.jpg"))[:, :, ::-1].copy()
+        small = cv2.resize(photo, (1600, round(1600 * photo.shape[0] / photo.shape[1])), interpolation=cv2.INTER_AREA)
+        r, read = row(small, added, model)
+        tilted = straighten(small, -added)
+        table[file] = {"added": added, **{name: round(m.read(tilted).tilt, 2) for name, m in others.items()}}
+        print(file, table[file], flush=True)
+        rows["works" if abs(read - added) <= GOOD else "misses"].append(r)
+    for name, rs in rows.items():
+        if rs:
+            w = max(r.shape[1] for r in rs)
+            rs = [cv2.copyMakeBorder(r, 0, 0, 0, w - r.shape[1], cv2.BORDER_CONSTANT, value=(255, 255, 255)) for r in rs]
+            cv2.imwrite(str(out / f"{name}.jpg"), np.vstack(rs)[:, :, ::-1], [cv2.IMWRITE_JPEG_QUALITY, 82])
+    import json
+    (Path(args.out).parent / "results" / "demo.json").write_text(json.dumps(table, indent=1) + "\n")
     return 0
 
 

@@ -141,3 +141,17 @@ tune split of Places and SUN RGB-D training shard 2). No test photo was used.
   library fetched a kernel over the network and got an error; training now runs offline and can resume. The `vit`
   run that counts is the third and was made from the start with identical settings.
 - The ceiling of 3 GPU hours was met: `cnn` took 15 minutes, each transformer run about 20 to 25 minutes when the card was free.
+
+## After the held-out run
+
+- The held-out run was made once (`results/heldout.json`). Nothing was changed afterwards to improve a figure: no
+  retraining, no new settings, no second run. `tools/evaluate.py` refuses to run again.
+- Three of nine marks were met (1, 7, 9) and six were missed (2, 3, 4, 5, 6, 8). Mark 5 was met on the same-source
+  set and on York, and missed on SUN RGB-D (69.5 per cent within 5 degrees against 90).
+- Measured training time: `cnn` 882 s, `vit` 1,172 s, `vit_half` 1,132 s, `vit_quarter` 1,113 s, about 1.2 hours,
+  and about 1.5 GPU hours with the aborted attempts. The text above that says "20 to 25 minutes" is about 20 minutes
+  in the logs.
+- After the run I looked for the reason that more training photos made York and SUN RGB-D worse (`tools/diagnose.py`,
+  `results/diagnosis.json`, on the tuning photos only). Blurring the source photos hurt every model, which does not
+  point to one cause. The cause is not established. The quarter-data transformer being best on independent photos was
+  seen after the run and is not a choice made on the tuning side.

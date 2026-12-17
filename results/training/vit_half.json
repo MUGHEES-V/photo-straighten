@@ -1,8 +1,8 @@
 {
  "args": {
   "kind": "vit",
-  "cache": "D:/github_work/photo-straighten/cache",
-  "out": "D:/github_work/photo-straighten/runs/vit_half",
+  "cache": "CACHE",
+  "out": "RUN/vit_half",
   "fraction": 0.5,
   "steps": 12000,
   "batch": 128,

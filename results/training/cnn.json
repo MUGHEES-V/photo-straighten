@@ -1,8 +1,8 @@
 {
  "args": {
   "kind": "cnn",
-  "cache": "D:/github_work/photo-straighten/cache",
-  "out": "D:/github_work/photo-straighten/runs/cnn",
+  "cache": "CACHE",
+  "out": "RUN/cnn",
   "fraction": 1.0,
   "steps": 12000,
   "batch": 128,

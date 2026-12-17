@@ -1,0 +1,37 @@
+{
+ "house-a": {
+  "added": 9.0,
+  "cnn": 10.89,
+  "vit": 22.95,
+  "vit_half": 11.44,
+  "vit_quarter": 9.98
+ },
+ "room-d": {
+  "added": -7.0,
+  "cnn": -8.57,
+  "vit": -9.01,
+  "vit_half": -8.86,
+  "vit_quarter": -7.94
+ },
+ "grey-a": {
+  "added": 13.0,
+  "cnn": 14.84,
+  "vit": 13.83,
+  "vit_half": 13.05,
+  "vit_quarter": 12.03
+ },
+ "plate-a": {
+  "added": 6.0,
+  "cnn": 5.09,
+  "vit": 3.22,
+  "vit_half": 6.98,
+  "vit_quarter": 6.97
+ },
+ "room-c": {
+  "added": -8.0,
+  "cnn": -7.88,
+  "vit": -9.17,
+  "vit_half": -8.18,
+  "vit_quarter": -7.73
+ }
+}

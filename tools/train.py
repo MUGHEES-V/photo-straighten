@@ -1,6 +1,6 @@
 """Train one angle model on upright photos turned by random known angles.
 
-    python D:/github_work/gpu_run.py --name photo-straighten-vit -- python tools/train.py --kind vit --cache CACHE --out RUN
+    python tools/train.py --kind vit --cache CACHE --out RUN
 
 `--fraction` takes the first part of the fixed shuffled order of the training photos (0.25, 0.5 or 1), with the same
 number of steps, so that only the number of different photos changes. Every step shows each photo at a new random
