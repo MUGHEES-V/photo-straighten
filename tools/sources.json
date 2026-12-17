@@ -1,0 +1,83 @@
+{
+ "ljnlonoljpiljm/places365-256px": {
+  "data/train-00000-of-00039.parquet": {
+   "bytes": 618881469,
+   "sha256": "676dff72e74a5f441c39c7e32609c1bb6144901c5854627965e35a21ffb59d9e"
+  },
+  "data/train-00001-of-00039.parquet": {
+   "bytes": 658651345,
+   "sha256": "c31c117f6d7ddff23d3d757f1417029261b99c64c1e8fcb1c8195f1298e9274b"
+  },
+  "data/train-00002-of-00039.parquet": {
+   "bytes": 629977958,
+   "sha256": "b47a186f5990acc9463bf09a3eeb256da51ad5d95ebf4dd8472020a88d278fd7"
+  },
+  "data/train-00003-of-00039.parquet": {
+   "bytes": 664178688,
+   "sha256": "973aa856c60aab03d8900b7fd9a18e508fc1ee8f10c274c93788d3619519b48f"
+  },
+  "data/train-00004-of-00039.parquet": {
+   "bytes": 612714002,
+   "sha256": "853c905677bd864d63e2215e194c3a99b55930aaf50a094a9dcf0460c89322e6"
+  },
+  "data/train-00005-of-00039.parquet": {
+   "bytes": 607608122,
+   "sha256": "eb030feacd24a091a1a4b9df7f595eaa7b8dfeb42f4cbdddf82ffb3f16571670"
+  },
+  "data/train-00006-of-00039.parquet": {
+   "bytes": 642289649,
+   "sha256": "4b8ad96ebf7d28a3ea36bf51e136b24a19f2940792c9dc85da5a074ae754a8bf"
+  },
+  "data/train-00007-of-00039.parquet": {
+   "bytes": 647769287,
+   "sha256": "d08219163284597aab398bde2e9a9de81cf23ff0e53f76ab4c37a0fbfb264722"
+  },
+  "data/train-00008-of-00039.parquet": {
+   "bytes": 673206199,
+   "sha256": "9bdde484fc5034e82ecefa61e737f7e0a7bd3c886a7d0e32f855e7ae982bb4e6"
+  },
+  "data/train-00009-of-00039.parquet": {
+   "bytes": 627038874,
+   "sha256": "6c85ecc74f560dfd148e1503406510dfa0e49be660ee47b36e9b60ce307808fb"
+  }
+ },
+ "dronefreak/SUN-RGBD": {
+  "data/test-00000-of-00004.parquet": {
+   "bytes": 650963069,
+   "sha256": "909ff17b901a8956c2c04660cb5ab75400cac687e3d23835ff527a72beec54e1"
+  },
+  "data/test-00001-of-00004.parquet": {
+   "bytes": 471048515,
+   "sha256": "3ba7c127adaac7f7197526cc81370a9f95808442b128a000689c7bec5ab4d332"
+  },
+  "data/test-00002-of-00004.parquet": {
+   "bytes": 286209401,
+   "sha256": "3fd69afa7e6e54f2c179fe678ab91f16dae3e7b382f86c667ae5b5df641e3d39"
+  },
+  "data/test-00003-of-00004.parquet": {
+   "bytes": 387340392,
+   "sha256": "bd9fd8720aba473b7096938c1edf6db2eefcfe7bcf1b1990d89a8955aa023df8"
+  },
+  "data/train-00000-of-00004.parquet": {
+   "bytes": 675344907,
+   "sha256": "dc48489ab4485d1c7ef0ca7e23d93a7b9c85ca65bb6ab7a797c2c0f66df6d311"
+  },
+  "data/train-00001-of-00004.parquet": {
+   "bytes": 483722140,
+   "sha256": "611b0699e3d4825578415132da9f6ea5a41a3f0c47dd9c8c2fdee514ee9d4d92"
+  },
+  "data/train-00002-of-00004.parquet": {
+   "bytes": 281358747,
+   "sha256": "fab2f5ff49a107e94f1715b81fea3d7dac9a129aa16101a27effce1f3f61fe17"
+  },
+  "data/train-00003-of-00004.parquet": {
+   "bytes": 387941003,
+   "sha256": "ccfac567ac13a5c1a2360ee00c991d66f2185214602049284032415544b09816"
+  }
+ },
+ "york": {
+  "url": "https://www.elderlab.yorku.ca/?sdm_process_download=1&download_id=8288",
+  "bytes": 96622431,
+  "sha256": "09c922b9a87b6c9385fa8a8b20b9900fb39d43928baa963bd4790ab5a8d0afc5"
+ }
+}

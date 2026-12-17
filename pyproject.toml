@@ -1,0 +1,30 @@
+[project]
+name = "photo-straighten"
+version = "0.1.0"
+description = "Read how many degrees a photo of a building or a room is tilted, and turn it level: a DINOv2 angle-bin model run with ONNX Runtime on the processor, with a no-training line-direction baseline."
+readme = "README.md"
+license = { text = "MIT" }
+authors = [{ name = "Muhammad Mughees Ul Haq" }]
+requires-python = ">=3.11"
+dependencies = ["numpy>=1.24", "opencv-python-headless>=4.8", "onnxruntime>=1.17"]
+
+[project.optional-dependencies]
+train = ["torch>=2.2", "torchvision", "transformers>=4.40", "onnx>=1.15", "onnxscript", "pyarrow", "h5py", "scipy", "matplotlib", "pillow"]
+dev = ["pytest>=8", "torch>=2.2", "torchvision", "transformers>=4.40", "onnx>=1.15", "onnxscript", "scipy", "pillow"]
+
+[project.scripts]
+straighten = "straighten.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/MUGHEES-V/photo-straighten"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+packages = ["straighten"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = [".", "tests", "tools"]
