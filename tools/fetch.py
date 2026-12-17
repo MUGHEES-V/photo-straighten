@@ -18,7 +18,10 @@ import urllib.request
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-HF = "https://huggingface.co/datasets/{repo}/resolve/main/{path}"
+HF = "https://huggingface.co/datasets/{repo}/resolve/{rev}/{path}"
+# The revisions the run used, so that a later change to a copy cannot change what is fetched.
+REV = {"ljnlonoljpiljm/places365-256px": "2bcb4953a4cd2081ace0c81c97081891551128a2",
+       "dronefreak/SUN-RGBD": "a4fb008c82869124bf49ab2330e9bd2f05eb6280"}
 
 
 def sha256(path: Path) -> str:
@@ -55,13 +58,13 @@ def main() -> int:
     good = True
     for n in args.places:
         path = f"data/train-{n:05d}-of-00039.parquet"
-        good &= get(HF.format(repo="ljnlonoljpiljm/places365-256px", path=path), out / f"places-{n}.parquet", src["ljnlonoljpiljm/places365-256px"][path])
+        good &= get(HF.format(repo="ljnlonoljpiljm/places365-256px", rev=REV["ljnlonoljpiljm/places365-256px"], path=path), out / f"places-{n}.parquet", src["ljnlonoljpiljm/places365-256px"][path])
     for n in args.sun:
         path = f"data/test-{n:05d}-of-00004.parquet"
-        good &= get(HF.format(repo="dronefreak/SUN-RGBD", path=path), out / f"sun-test-{n}.parquet", src["dronefreak/SUN-RGBD"][path])
+        good &= get(HF.format(repo="dronefreak/SUN-RGBD", rev=REV["dronefreak/SUN-RGBD"], path=path), out / f"sun-test-{n}.parquet", src["dronefreak/SUN-RGBD"][path])
     for n in args.sun_train:
         path = f"data/train-{n:05d}-of-00004.parquet"
-        good &= get(HF.format(repo="dronefreak/SUN-RGBD", path=path), out / f"sun-train-{n}.parquet", src["dronefreak/SUN-RGBD"][path])
+        good &= get(HF.format(repo="dronefreak/SUN-RGBD", rev=REV["dronefreak/SUN-RGBD"], path=path), out / f"sun-train-{n}.parquet", src["dronefreak/SUN-RGBD"][path])
     if args.york:
         good &= get(src["york"]["url"], out / "york.zip", src["york"])
     return 0 if good else 1

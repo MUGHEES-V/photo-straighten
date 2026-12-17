@@ -122,7 +122,7 @@ Median of 30 runs on one photo, on this PC's processor (AMD, all cores), while o
 | 5. shares within 1 and 5 degrees | **missed** | same source 86.5% and 99.9%; within 5: York 92.2%, SUN RGB-D 69.5% |
 | 6. level photos left alone, and better than doing nothing on York as it is | **missed** | median answer York 0.60, SUN RGB-D 3.65; York as it is 1.81 against 0.62 |
 | 7. not reading artefacts | met | correlation -0.004, change 0.33 |
-| 8. more photos help (10 per cent, half in between) | **missed** | 1.27 / 0.70 / 0.55, 0.46 / 0.72 / 1.61, 3.41 / 3.57 / 4.38 |
+| 8. more photos help: all photos at least 10 per cent lower error than a quarter on each set, half in between | **missed** | 1.27 / 0.70 / 0.55, 0.46 / 0.72 / 1.61, 3.41 / 3.57 / 4.38 |
 | 9. speed and agreement | met | 0.041 s, difference 8.1e-06 |
 
 ## What the misses are, and what I do not know
