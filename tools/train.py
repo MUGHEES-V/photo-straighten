@@ -26,13 +26,14 @@ from straighten.view import MEAN, STD, to_input, view
 
 
 class Turned(torch.utils.data.Dataset):
-    def __init__(self, cache: _data.Cache, photos: np.ndarray, size: int, seed: int):
-        self.cache, self.photos, self.size, self.seed = cache, photos, size, seed
+    def __init__(self, cache: _data.Cache, photos: np.ndarray, size: int, seed: int, start: int = 0):
+        self.cache, self.photos, self.size, self.seed, self.start = cache, photos, size, seed, start
 
     def __len__(self) -> int:
         return self.size
 
     def __getitem__(self, k: int):
+        k += self.start                      # a resumed run carries on with the pictures it had not yet seen
         n = len(self.photos)
         order = np.random.default_rng(self.seed * 1000 + k // n).permutation(n)
         rng = np.random.default_rng(self.seed * 10_000_019 + k)
@@ -97,12 +98,17 @@ def main() -> int:
     rest = [p for n, p in model.named_parameters() if not n.startswith(("head", "net.fc", "net.classifier.3"))]
     opt = torch.optim.AdamW([{"params": rest, "lr": lr}, {"params": head, "lr": lr * 10}], weight_decay=0.05)
     base = [g["lr"] for g in opt.param_groups]
-    data = Turned(cache, photos, args.steps * args.batch, args.seed)
+    done, log = 0, []
+    if (out / "checkpoint.pt").exists():            # carry on after an interruption
+        ck = torch.load(out / "checkpoint.pt", map_location=device)
+        model.load_state_dict(ck["model"]); opt.load_state_dict(ck["opt"]); done, log = ck["step"], ck["log"]
+        print(f"resumed at step {done}", flush=True)
+    data = Turned(cache, photos, (args.steps - done) * args.batch, args.seed, start=done * args.batch)
     loader = torch.utils.data.DataLoader(data, batch_size=args.batch, shuffle=False, num_workers=args.workers,
                                          persistent_workers=True, prefetch_factor=4, drop_last=True)
-    log, t0, run = [], time.time(), 0.0
+    t0, run = time.time(), 0.0
     model.train()
-    for step, (x, y) in enumerate(loader, 1):
+    for step, (x, y) in enumerate(loader, done + 1):
         warm = min(1.0, step / 300)
         decay = 0.5 * (1 + math.cos(math.pi * step / args.steps))
         for g, b in zip(opt.param_groups, base):
@@ -122,6 +128,8 @@ def main() -> int:
             ev = evaluate(model, cache, tune, device)
             log.append({"step": step, "loss": run, "seconds": time.time() - t0, **ev})
             print(json.dumps(log[-1]), flush=True)
+        if step % 2000 == 0 and step < args.steps:
+            torch.save({"model": model.state_dict(), "opt": opt.state_dict(), "step": step, "log": log}, out / "checkpoint.pt")
     torch.save(model.state_dict(), out / "model.pt")
     (out / "train_log.json").write_text(json.dumps({"args": vars(args), "photos": len(photos), "log": log}, indent=1) + "\n")
     return 0
