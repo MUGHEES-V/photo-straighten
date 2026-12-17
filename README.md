@@ -238,7 +238,9 @@ networks (`--fraction 0.25`, `0.5`), `tools/export_onnx.py`, `tools/tune.py`, `t
 
 ## What was run, December 2026
 
-- 78 tests, and 43 of 43 deliberate mistakes caught, on Windows with Python 3.12.
+- 78 tests, and 43 of 43 deliberate mistakes caught, on Windows with Python 3.12, and the same on GitHub's Linux machines
+  with Python 3.11 and 3.13 ([run 50097220135](https://github.com/MUGHEES-V/photo-straighten/actions/runs/50097220135),
+  17 December 2026).
 - Four trainings of 12,000 steps of 128 pictures, one seed each (`results/training/`), the longest 20 minutes on an RTX 5080.
 - Tuning on 998 Places photos (`results/tuning.json`), a rehearsal of the whole evaluation on the tuning side
   (`results/rehearsal.json`), and one held-out run (`results/heldout.json`).
@@ -250,8 +252,7 @@ networks (`--fraction 0.25`, `0.5`), `tools/export_onnx.py`, `tools/tune.py`, `t
   +6 read +13.44, a miss of more than 7 degrees.
 
 Not run: a second seed, a higher input resolution, any change of training to improve the York result, a test
-on photos taken by the owner with a spirit level, and the continuous integration on GitHub (the workflow is in
-`.github/workflows/test.yml`; it has not run).
+on photos taken with a spirit level, and a measured test of the command line on full-size photos.
 
 ## Where this comes from
 
