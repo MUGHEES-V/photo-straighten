@@ -22,7 +22,7 @@ from torch import nn
 import _data
 from straighten import nets
 from straighten.bins import BINS, LIMIT, decode, soft_label
-from straighten.view import to_input, view
+from straighten.view import MEAN, STD, to_input, view
 
 
 class Turned(torch.utils.data.Dataset):
@@ -43,7 +43,14 @@ class Turned(torch.utils.data.Dataset):
         angle = rng.uniform(-LIMIT, LIMIT) if rng.random() < 0.5 else float(np.clip(rng.normal(0, 4.0), -LIMIT, LIMIT))
         interp = cv2.INTER_LINEAR if rng.random() < 0.5 else cv2.INTER_CUBIC
         v = view(np.ascontiguousarray(canvas), angle, rng, int(rng.integers(60, 96)), interp)
-        return torch.from_numpy(to_input(v)[0]), torch.from_numpy(soft_label(angle)[0])
+        return torch.from_numpy(v), torch.from_numpy(soft_label(angle)[0])        # uint8, normalised on the GPU
+
+
+def normalise(x: torch.Tensor) -> torch.Tensor:
+    """uint8 (N, H, W, 3) on the GPU to normalised float (N, 3, H, W), as view.to_input does on the processor."""
+    mean = torch.tensor(MEAN, device=x.device).view(1, 3, 1, 1)
+    std = torch.tensor(STD, device=x.device).view(1, 3, 1, 1)
+    return (x.permute(0, 3, 1, 2).float() / 255.0 - mean) / std
 
 
 def evaluate(model, cache, photos, device, n=1000) -> dict:
@@ -100,7 +107,7 @@ def main() -> int:
         decay = 0.5 * (1 + math.cos(math.pi * step / args.steps))
         for g, b in zip(opt.param_groups, base):
             g["lr"] = b * warm * decay
-        x, y = x.to(device, non_blocking=True), y.to(device, non_blocking=True)
+        x, y = normalise(x.to(device, non_blocking=True)), y.to(device, non_blocking=True)
         if args.kind == "cnn":
             x = x.contiguous(memory_format=torch.channels_last)
         with torch.autocast("cuda", dtype=torch.bfloat16):

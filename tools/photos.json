@@ -1,0 +1,74 @@
+[
+ {
+  "file": "house-a.jpg",
+  "title": "Camp-Schweller House, Main Street, Wellington, OH - 54431365212.jpg",
+  "author": "w_lemay",
+  "licence": "CC BY-SA 2.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/2.0",
+  "page": "https://commons.wikimedia.org/wiki/File%3ACamp-Schweller_House%2C_Main_Street%2C_Wellington%2C_OH_-_54431365212.jpg",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/e/eb/Camp-Schweller_House%2C_Main_Street%2C_Wellington%2C_OH_-_54431365212.jpg",
+  "width": 3792,
+  "height": 2843,
+  "sha256": "0254d0a2fac8b2cfdce9f3a19a02937c19668a6d0ba0a5a9c93802ebf73e92af"
+ },
+ {
+  "file": "room-d.jpg",
+  "title": "Sustainable Kitchen - Flickr - Jeremy Levine Design.jpg",
+  "author": "Jeremy Levine from Los Angeles, United States",
+  "licence": "CC BY 2.0",
+  "licence_url": "https://creativecommons.org/licenses/by/2.0",
+  "page": "https://commons.wikimedia.org/wiki/File%3ASustainable_Kitchen_-_Flickr_-_Jeremy_Levine_Design.jpg",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/5/54/Sustainable_Kitchen_-_Flickr_-_Jeremy_Levine_Design.jpg",
+  "width": 3892,
+  "height": 2586,
+  "sha256": "f67775649163198a0f2490507d5bb9f30786ae45424afa411f2cdd558a4f65fc"
+ },
+ {
+  "file": "grey-a.jpg",
+  "title": "Arbury Hall (34378442995).jpg",
+  "author": "Elliott Brown from Birmingham, United Kingdom",
+  "licence": "CC BY-SA 2.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/2.0",
+  "page": "https://commons.wikimedia.org/wiki/File%3AArbury_Hall_%2834378442995%29.jpg",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/a/a8/Arbury_Hall_%2834378442995%29.jpg",
+  "width": 4608,
+  "height": 3456,
+  "sha256": "234499fd8d0d9cb2047f6bebe6dc71677c1db88d5292fc7c6b1ed5af5cb9c27c"
+ },
+ {
+  "file": "plate-a.jpg",
+  "title": "G\u00c3\u00b6rlitz Obersteinweg 20a Wohnhaus 2025.jpg",
+  "author": "Steffen Mokosch",
+  "licence": "CC0",
+  "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "page": "https://commons.wikimedia.org/wiki/File%3AG%C3%B6rlitz_Obersteinweg_20a_Wohnhaus_2025.jpg",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/0/09/G%C3%B6rlitz_Obersteinweg_20a_Wohnhaus_2025.jpg",
+  "width": 4080,
+  "height": 3060,
+  "sha256": "c60cd717c62cfb6dfd114e4989517abff4f5751ccac55eb17029168b68a8f5dc"
+ },
+ {
+  "file": "room-c.jpg",
+  "title": "Interior, Duncan House, Polymath Park, Acme, PA - 53005320247.jpg",
+  "author": "w_lemay",
+  "licence": "CC BY-SA 2.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/2.0",
+  "page": "https://commons.wikimedia.org/wiki/File%3AInterior%2C_Duncan_House%2C_Polymath_Park%2C_Acme%2C_PA_-_53005320247.jpg",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/b/ba/Interior%2C_Duncan_House%2C_Polymath_Park%2C_Acme%2C_PA_-_53005320247.jpg",
+  "width": 3024,
+  "height": 4032,
+  "sha256": "27d5b756a418d571243887b9d7b60730c57aa2dd81a24dff0f11b1072c92c0bd"
+ },
+ {
+  "file": "frame-a.jpg",
+  "title": "Kitchen, Paul Schweiker House and Studio, Meacham Road, Schaumburg, IL.jpg",
+  "author": "w_lemay",
+  "licence": "CC BY-SA 2.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/2.0",
+  "page": "https://commons.wikimedia.org/wiki/File%3AKitchen%2C_Paul_Schweiker_House_and_Studio%2C_Meacham_Road%2C_Schaumburg%2C_IL.jpg",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/2/22/Kitchen%2C_Paul_Schweiker_House_and_Studio%2C_Meacham_Road%2C_Schaumburg%2C_IL.jpg",
+  "width": 5603,
+  "height": 4202,
+  "sha256": "cfd2be46949616454ccfa6e51cb9ca054350c3cbf16889d6d6c2cfa4d57b1e76"
+ }
+]

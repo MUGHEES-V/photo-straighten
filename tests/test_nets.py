@@ -50,7 +50,7 @@ def test_the_training_data_gives_the_right_label(tmp_path):
     cache = _data.Cache(tmp_path)
     ds = train.Turned(cache, np.arange(len(ids)), size=200, seed=1)
     x, y = ds[3]
-    assert x.shape == (3, SIZE, SIZE) and y.shape == (len(BINS),) and abs(float(y.sum()) - 1) < 1e-5
+    assert x.shape == (SIZE, SIZE, 3) and x.dtype == torch.uint8 and y.shape == (len(BINS),) and abs(float(y.sum()) - 1) < 1e-5
     assert torch.equal(x, ds[3][0]), "the same item must give the same picture"
     angles = [float(decode(np.log(ds[k][1].numpy() + 1e-12), 0)) for k in range(150)]
     assert max(angles) > 15 and min(angles) < -15 and sum(abs(a) < 5 for a in angles) > 50, "half near zero, half spread out"
@@ -94,8 +94,13 @@ def test_training_pictures_keep_up_up_and_are_sometimes_mirrored(tmp_path):
     ds = train.Turned(_data.Cache(tmp_path), np.arange(len(ids)), size=120, seed=2)
     top_bright, left_bright = [], []
     for k in range(80):
-        img = ds[k][0].numpy()                                                              # normalised, channels first
-        top_bright.append(img[0, :60].mean() > img[0, -60:].mean())
-        left_bright.append(img[1, :, :60].mean() > img[1, :, -60:].mean())
+        img = ds[k][0].numpy().astype(float)                                                # height, width, colour
+        top_bright.append(img[:60, :, 0].mean() > img[-60:, :, 0].mean())
+        left_bright.append(img[:, :60, 1].mean() > img[:, -60:, 1].mean())
     assert all(top_bright), "a picture was turned upside down"
     assert 10 < sum(left_bright) < 70, "about half should be mirrored"
+
+
+def test_normalising_on_the_gpu_matches_the_processor_path():
+    v = np.random.default_rng(0).integers(0, 255, (2, SIZE, SIZE, 3), dtype=np.uint8)
+    assert np.allclose(train.normalise(torch.from_numpy(v)).numpy(), to_input(v), atol=1e-5)
