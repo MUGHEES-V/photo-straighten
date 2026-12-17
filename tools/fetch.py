@@ -1,6 +1,6 @@
 """Download the public data this repo uses, and check each file against the SHA-256 recorded in tools/sources.json.
 
-    python tools/fetch.py --out /path/to/raw --places 0 1 2 --sun 4 --york
+    python tools/fetch.py --out /path/to/raw --places 0 1 2 --sun 1 2 --york
 
 - Places365 training pictures at 256 px, from a Hugging Face copy, as parquet files (`--places` takes shard numbers).
 - SUN RGB-D, from a Hugging Face copy, only the test parquet shards (`--sun` takes shard numbers 0 to 3).

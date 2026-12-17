@@ -23,7 +23,7 @@ import _remote
 HERE = Path(__file__).resolve().parent
 
 
-PLACES = "https://huggingface.co/datasets/ljnlonoljpiljm/places365-256px/resolve/main/data/train-{:05d}-of-00039.parquet"
+PLACES = "https://huggingface.co/datasets/ljnlonoljpiljm/places365-256px/resolve/2bcb4953a4cd2081ace0c81c97081891551128a2/data/train-{:05d}-of-00039.parquet"
 PER_CATEGORY = 5            # row groups of 100 photos taken from each kept category
 
 

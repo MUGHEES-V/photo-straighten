@@ -7,8 +7,9 @@ Read how many degrees a photo of a building or a room is tilted, and turn it lev
 A DINOv2 model with a head of 101 angle bins reads the tilt of a photo within -25 to +25 degrees. On photos from the
 same source as its training pictures, turned by random known angles, it is within 1 degree for 86.5 per cent of 2,000
 photos (mean error 0.55 degrees, `results/heldout.json`). On photos from other sources it is much less reliable, and
-on York Urban DB a classical line detector with no training beat it. The command line `straighten` turns a photo level
-with the model run by ONNX Runtime on the processor, in about 40 ms, and cuts the largest rectangle with no empty corner.
+on York Urban DB a classical line detector with no training beat it. The command line `straighten` reads the tilt with
+the model run by ONNX Runtime on the processor (about 40 ms for the network), turns the photo level and cuts the largest
+rectangle with no empty corner.
 
 ## Results
 
@@ -60,7 +61,7 @@ SUN RGB-D photos turned by a random angle (n = 793)
 outliers of up to 47 degrees. The CNN is slightly better than the transformer here (0.48 against 0.55). **On independent
 photos the picture changes.** On York a line detector with no training has a mean error of 0.84, better than the
 transformer trained on all the photos (1.61) and the CNN (2.81). The transformer trained on a quarter of the photos has
-0.46. On SUN RGB-D nothing works well: the best is 3.41.
+0.46; I saw that after the run, and it was not chosen on the tuning side. On SUN RGB-D nothing works well: the best is 3.41.
 
 ![A tilted house photo read as tilted 23 degrees when it was 9, and a facade read as 3 when it was 6](media/misses.jpg)
 
@@ -130,8 +131,8 @@ Median of 30 runs on one photo, on this PC's processor (AMD, all cores), while o
 **More photos made the model worse on other sources.** On photos of the same source the error falls as the training
 set grows, from 1.27 to 0.70 to 0.55 for a quarter, a half and all of the 41,205 photos (same steps every time, one
 seed). On York it rises, 0.46, 0.72, 1.61, and on SUN RGB-D 3.41, 3.57, 4.38. The error of the full model on York is
-mostly a few photos it gets very wrong: its median is 0.80 degrees, its mean 1.61, and its largest errors are 6 to 16
-degrees on photos whose true tilt is under 1.3 degrees. So "more training photos from one source improve the model"
+mostly a few photos it gets very wrong: its median is 0.80 degrees and its mean 1.61. 23 of the 408 pictures, from 17
+photos, are more than 6 degrees off (up to 16), and 21 of those 23 come from photos whose own tilt is under 1.3 degrees. So "more training photos from one source improve the model"
 is true here for that source and not for the two others I could test on. I do not know why. I looked for one cause and
 did not find it: on the tuning photos, blurring the source (a Gaussian of 0.9 pixels) made every model worse, about
 equally, and shrinking and enlarging it made them worse by less, which does not point to the block grid of the 256 px
@@ -171,8 +172,9 @@ for the quarter model and 0.29 for the line baseline.
 
 ## Use
 
-The command line needs the ONNX model. It is not in the repo (the file is 89 MB). To make it, about 25 minutes on a
-GPU:
+The command line needs the ONNX model. It is not in the repo or a release: the training photos are Places365 pictures,
+provided for research and education, so I do not publish weights trained on them. To make it, about 25 minutes on a
+GPU (`build_cache.py` reads over the network any Places shard that `fetch.py` did not download):
 
 ```
 pip install -e ".[train]"
@@ -241,7 +243,11 @@ networks (`--fraction 0.25`, `0.5`), `tools/export_onnx.py`, `tools/tune.py`, `t
 - Tuning on 998 Places photos (`results/tuning.json`), a rehearsal of the whole evaluation on the tuning side
   (`results/rehearsal.json`), and one held-out run (`results/heldout.json`).
 - After that run, a look at whether the network depends on the block grid of the source photos (`results/diagnosis.json`).
-- `tools/demo.py` for the pictures above, with `results/demo.json` holding the readings of all four networks.
+- `tools/demo.py` for the pictures above, with `results/demo.json` holding the readings of all four networks. The five
+  photos are listed in the script, and each goes into "works" or "misses" by whether the reading is within 2.5 degrees.
+- The command line by hand, on two pictures made the way `demo.py` makes them: `grey-a` turned by +13 read +13.98 (the
+  demo read +13.83 from the same photo), and `frame-a`, a photo of kitchen shelves that is not in the demo, turned by
+  +6 read +13.44, a miss of more than 7 degrees.
 
 Not run: a second seed, a higher input resolution, any change of training to improve the York result, a test
 on photos taken by the owner with a spirit level, and the continuous integration on GitHub (the workflow is in
