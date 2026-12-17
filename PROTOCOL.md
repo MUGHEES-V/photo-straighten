@@ -116,3 +116,28 @@ Each is judged for the `vit` model on the sets named, with the thresholds below.
 
 All figures are over pictures, not photos, where a photo is turned more than once. The run is made once. Whatever it
 shows is reported, and no setting is changed afterwards.
+
+## Amendments made before the held-out run
+
+Made on 17 December 2026 after the first networks were trained and run on the tuning side (`results/rehearsal.json`,
+tune split of Places and SUN RGB-D training shard 2). No test photo was used.
+
+- SUN RGB-D photos whose measured tilt is more than 10 degrees from level are left out of the SUN sets. In the
+  rehearsal, 29 of 354 photos had a measured tilt between 11 and 47 degrees, outside what the model is made for, and
+  at least some of them are probably wrong measurements: a steeply downward camera makes the 'up' direction seen in
+  the picture unstable. This filter looks at the measured tilt only, not at any answer of a model.
+- The rehearsal showed the SUN RGB-D photos are hard for every method: on the 325 kept photos of the training
+  shard, as they are, the networks' median error was about 2 degrees against 0.4 on same-source photos, and doing
+  nothing had a mean error of 0.18 degrees. This was seen before the marks were frozen and I did not move them.
+  Pass mark 2 may well be missed on SUN RGB-D.
+- The rehearsal could not settle the sign of the SUN RGB-D tilt, because nearly all photos are level (5th to 95th
+  percentile -1.5 to 1.2 degrees). The sign stays unverified. At those sizes a wrong sign changes the true tilt of
+  a turned photo by about 2 degrees at the very most for the few photos with a larger tilt, and by under 0.3 for most.
+- The rehearsal also gave the first look at the artefact marks (mark 7): on the tune photos the answer on random
+  texture did not follow the angle (correlation -0.004 for `vit`, 0.012 for `cnn`) and the answer moved by 0.3
+  degrees between the two paths. The held-out run repeats this on other pictures.
+- Training: the first attempt at the `vit` run was stopped at step 500 and restarted because it was too slow to fit
+  the budget (batches are now sent as bytes and normalised on the GPU). A second attempt stopped at step 2,500 when a
+  library fetched a kernel over the network and got an error; training now runs offline and can resume. The `vit`
+  run that counts is the third and was made from the start with identical settings.
+- The ceiling of 3 GPU hours was met: `cnn` took 15 minutes, each transformer run about 20 to 25 minutes when the card was free.

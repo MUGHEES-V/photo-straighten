@@ -37,13 +37,16 @@ def york(york_dir: str | Path, roll_json: str | Path) -> list[dict]:
     return out
 
 
-def sun(parquets: list[str | Path]) -> list[dict]:
+MAX_SUN_TILT = 10.0                              # photos with a larger measured tilt are left out, see PROTOCOL.md
+
+
+def sun(parquets: list[str | Path], max_tilt: float = MAX_SUN_TILT) -> list[dict]:
     import pyarrow.parquet as pq
     out = []
     for path in parquets:
         for batch in pq.ParquetFile(path).iter_batches(batch_size=64, columns=["image", "source", "path", "extrinsics"]):
             for row in batch.to_pylist():
-                if row["source"] in SUN_SOURCES:
+                if row["source"] in SUN_SOURCES and abs(gravity_tilt(row["extrinsics"])) <= max_tilt:
                     rgb = cv2.imdecode(np.frombuffer(row["image"]["bytes"], np.uint8), cv2.IMREAD_COLOR)[:, :, ::-1]
                     out.append({"id": row["path"], "canvas": to_canvas(rgb), "tilt": gravity_tilt(row["extrinsics"])})
     return out
