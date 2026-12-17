@@ -29,7 +29,7 @@ def test_window_decoding_ignores_a_far_second_peak():
     logits[np.abs(BINS - 10) < 0.3] = 5.0           # the main peak at +10
     logits[np.abs(BINS + 20) < 0.3] = 3.0           # a weaker one at -20
     assert abs(decode(logits, 4) - 10) < 0.3
-    assert decode(logits, None) < 8                  # the mean over all bins is pulled towards the other peak
+    assert 0 < decode(logits, None) < 8              # the mean over all bins is pulled towards the other peak
 
 
 def test_window_zero_is_the_peak_bin_and_batches_work():

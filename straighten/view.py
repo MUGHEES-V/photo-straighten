@@ -39,11 +39,14 @@ def view(canvas: np.ndarray, angle: float = 0.0, rng: np.random.Generator | None
     `rng` gives the random shift of a fraction of a pixel; without it the shift is zero. `quality=None` skips JPEG.
     """
     c = CANVAS / 2
-    m = cv2.getRotationMatrix2D((c, c), float(angle), 1.0)
-    # the warp maps canvas to output: the canvas centre goes to the output centre, plus the small shift
+    # The warp is made at twice the size and shrunk by averaging 2 x 2 pixels. Done in one step at the final size,
+    # a level picture would be resampled at one fractional position everywhere (sharp or soft, depending on the
+    # shift) and a turned one at a mixture of positions, which would tell them apart.
+    m = cv2.getRotationMatrix2D((c, c), float(angle), 2.0)
     shift = (rng.uniform(-0.5, 0.5, 2) if rng is not None else np.zeros(2))
-    m[:, 2] += np.array([SIZE / 2 - c, SIZE / 2 - c]) + shift
-    out = cv2.warpAffine(canvas, m, (SIZE, SIZE), flags=interpolation, borderMode=cv2.BORDER_CONSTANT, borderValue=(0, 0, 0))
+    m[:, 2] += (SIZE - c) + 2 * shift                  # the centre of the canvas goes to the centre of the big picture
+    big = cv2.warpAffine(canvas, m, (2 * SIZE, 2 * SIZE), flags=interpolation, borderMode=cv2.BORDER_CONSTANT, borderValue=(0, 0, 0))
+    out = cv2.resize(big, (SIZE, SIZE), interpolation=cv2.INTER_AREA)
     if quality is not None:
         ok, buf = cv2.imencode(".jpg", out[:, :, ::-1], [cv2.IMWRITE_JPEG_QUALITY, int(quality)])
         out = cv2.imdecode(buf, cv2.IMREAD_COLOR)[:, :, ::-1]

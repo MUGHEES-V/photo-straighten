@@ -29,6 +29,7 @@ def test_the_smaller_training_sets_lie_inside_the_larger(tmp_path):
     cache = _data.Cache(tmp_path)
     order = _data.train_order(cache)
     assert set(order[:50]) <= set(order[:100]) <= set(order)
+    assert not np.array_equal(order, np.sort(order)), "the order must be shuffled"
     assert all(cache.splits[i] == "train" for i in order)
     assert cache.canvas(int(order[0])).shape == (264, 264, 3)
     assert set(cache.indices("tune")).isdisjoint(order) and set(cache.indices("test")).isdisjoint(order)

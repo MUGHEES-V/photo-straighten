@@ -39,4 +39,11 @@ def test_horizontals_count_only_when_asked():
     img = np.full((300, 300, 3), 255, np.uint8)
     cv2.line(img, (20, 100), (280, 100 + 26), (0, 0, 0), 2)     # about 5.5 degrees from horizontal, nothing vertical
     assert estimate(img, Lines(horizontal_weight=0.0)) == 0.0
-    assert abs(estimate(img, Lines(horizontal_weight=1.0))) > 4
+    assert estimate(img, Lines(horizontal_weight=1.0)) < -4, "a line that falls to the right is a clockwise tilt"
+
+
+def test_tilts_beyond_the_limit_are_not_answered():
+    img = view(to_canvas(building(500)), 0.0, None, None)
+    tilted = cv2.warpAffine(img, cv2.getRotationMatrix2D((98, 98), 40.0, 1.0), (196, 196), flags=cv2.INTER_CUBIC, borderMode=cv2.BORDER_REFLECT)
+    assert estimate(tilted, Lines(band=60.0), limit=25.0) == 0.0, "a vertical tilted by 40 degrees is out of range"
+    assert abs(estimate(tilted, Lines(band=60.0), limit=60.0)) > 30
