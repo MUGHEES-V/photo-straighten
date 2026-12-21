@@ -2,11 +2,11 @@
 
 Read how many degrees a photo of a building or a room is tilted, and turn it level.
 
-![Three tilted photos read and turned level; then a house read as +23.0 when it was +9, turned too far](media/clip.gif)
+![Three tilted photos read and turned level](media/clip.gif)
 
 Made by [`tools/clip.py`](tools/clip.py) from the model's readings of the photos of `tools/demo.py`, tilted by the
-angles added there. Each photo is turned level in steps by the tool's own correction. The three that are read right,
-then the worst miss; the other miss is in the picture below. The pace is set for reading.
+angles added there. Each photo is turned level in steps by the tool's own correction. The clip shows the three that
+are read right; the misses are in the second picture below. The pace is set for reading.
 
 ![Three photos tilted by a known angle, and the same photos turned level by the model](media/works.jpg)
 

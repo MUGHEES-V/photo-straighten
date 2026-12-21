@@ -5,11 +5,10 @@
 It uses the photos and the tilts listed in tools/demo.py, credited in tools/photos.json, and nothing else. Each photo
 is tilted the way demo.py does it, then read by the model on the processor (the same call, so the same reading as
 results/demo.json), then turned level in steps by `straighten.crop.straighten`, which is the whole correction: every
-frame of the turn is that function at a part of the reading, and the last one is the picture of media/works.jpg or
-media/misses.jpg. The photos that demo.py sorts into "works" come first, in its order, then the one miss that was read
-furthest off, so the clip ends on it; the other miss is left out so that the GIF stays small. The captions give the
-angle that was added, the reading and what is left over, as the README pictures do. The timing is for reading, not the
-speed of the tool. Needs Pillow and ffmpeg, which the package does not.
+frame of the turn is that function at a part of the reading, and the last one is the picture of media/works.jpg. Only
+the photos that demo.py sorts into "works" are shown, in its order; the misses are in media/misses.jpg. The captions
+give the angle that was added, the reading and what is left over, as the README pictures do. The timing is for
+reading, not the speed of the tool. Needs Pillow and ffmpeg, which the package does not.
 """
 from __future__ import annotations
 
@@ -60,9 +59,7 @@ def make_scenes(photos: Path, model: Tilt) -> list[dict]:
         read = model.read(tilted).tilt
         scenes.append({"file": file, "added": added, "read": read, "tilted": tilted, "credit": credit(info[file]),
                        "works": abs(read - added) <= GOOD})
-    works = [s for s in scenes if s["works"]]
-    misses = sorted((s for s in scenes if not s["works"]), key=lambda s: abs(s["read"] - s["added"]))
-    return works + misses[-1:]
+    return [s for s in scenes if s["works"]]
 
 
 def timeline(scenes: list[dict]) -> list[tuple[float, dict]]:
