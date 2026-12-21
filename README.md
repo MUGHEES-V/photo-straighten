@@ -2,6 +2,12 @@
 
 Read how many degrees a photo of a building or a room is tilted, and turn it level.
 
+![Three tilted photos read and turned level; then a house read as +23.0 when it was +9, turned too far](media/clip.gif)
+
+Made by [`tools/clip.py`](tools/clip.py) from the model's readings of the photos of `tools/demo.py`, tilted by the
+angles added there. Each photo is turned level in steps by the tool's own correction. The three that are read right,
+then the worst miss; the other miss is in the picture below. The pace is set for reading.
+
 ![Three photos tilted by a known angle, and the same photos turned level by the model](media/works.jpg)
 
 A DINOv2 model with a head of 101 angle bins reads the tilt of a photo within -25 to +25 degrees. On photos from the
@@ -278,7 +284,7 @@ on public data. It has no code, pictures or figures from that work.
 - Photos for the pictures, from Wikimedia Commons, full list in [tools/photos.json](tools/photos.json):
   [Arbury Hall](https://commons.wikimedia.org/wiki/File%3AArbury_Hall_%2834378442995%29.jpg) (`grey-a`) by Elliott Brown, CC BY-SA 2.0;
   `house-a` and `room-c` by w_lemay, CC BY-SA 2.0; `room-d` by Jeremy Levine, CC BY 2.0; `plate-a` by Steffen Mokosch, CC0.
-  `media/works.jpg` and `media/misses.jpg` are changed from these photos (turned, cut, resized) and the ones from CC BY-SA photos
-  stay under CC BY-SA 2.0.
+  `media/works.jpg`, `media/misses.jpg` and `media/clip.gif` are changed from these photos (turned, cut, resized,
+  recompressed as JPEG or GIF, captions added) and the ones from CC BY-SA photos stay under CC BY-SA 2.0.
 
 The code is under the [MIT licence](LICENSE).
